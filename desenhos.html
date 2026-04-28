@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery of Mi's drawing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #171717;         
+      --card: #302929;
+      --accent: #D90000;     
+      --text: #E00000;
+      --shadow: #471313;
+      --light: #4A0606;
+    }
+
+    body {
+      font-family: 'Patrick Hand', cursive;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 30%);
+    }
+
+    #titulo {
+      font-family: 'Caveat', cursive;
+      font-size: 52px;
+      color: var(--accent);
+      margin: 30px 0;
+      text-shadow: 0 0 15px rgba(255, 107, 53, 0.6);
+    }
+
+    #acesso {
+      background: rgb(36 36 36 / 85%);
+      backdrop-filter: blur(12px);
+      border: 4px solid var(--accent);
+      border-radius: 25px;
+      padding: 30px;
+      margin: 40px auto;
+      max-width: 420px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    #acesso p {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    #campo {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 18px;
+      padding: 12px 20px;
+      border: 3px solid var(--accent);
+      border-radius: 50px;
+      width: 80%;
+      margin: 10px 0;
+      background: var(--light);
+      color: white;
+    }
+
+    #acesso button {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 18px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 35px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+    }
+
+    #acesso button:hover {
+      transform: scale(1.1);
+      background: #ff8a5b;
+    }
+
+    h3 {
+      font-family: 'Kalam', cursive;
+      font-size: 36px;
+      color: var(--accent);
+      margin: 50px 0 20px;
+      column-span: all;
+      text-shadow: 0 0 10px rgba(255, 107, 53, 0.4);
+    }
+
+    .gallery {
+      column-count: 3;
+      column-gap: 25px;
+      padding: 0 20px;
+      display: none;
+    }
+
+    #quadro {
+      break-inside: avoid;
+      margin-bottom: 35px;
+      background: var(--card);
+      padding: 15px 10px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px var(--shadow);
+      transform: rotate(-2deg);
+      transition: all 0.4s;
+      position: relative;
+      border: 2px solid var(--accent);
+    }
+
+    #quadro:hover {
+      transform: rotate(0deg) scale(1.07);
+      z-index: 10;
+      box-shadow: 0 20px 50px rgba(255, 107, 53, 0.6);
+    }
+
+    #quadro img {
+      max-width: 100%;
+      border: 3px solid var(--accent);
+      border-radius: 8px;
+    }
+
+    #quadro p {
+      font-weight: bold;
+      font-size: 18px;
+      margin: 12px 0 0;
+      color: var(--text);
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+    }
+
+    @media (max-width: 900px) { .gallery { column-count: 2; } }
+    @media (max-width: 550px) { .gallery { column-count: 1; } #acesso { max-width: 95%; } #campo, button { width: 100%; } }
+  </style>
+</head>
+<body>
+
+  <div id="titulo">Gallery of Mi's drawing</div>
+
+  <div id="acesso">
+    <p>Digite a palavra-chave para acessar a galeria:</p>
+    <input type="text" id="campo" placeholder="Digite aqui...">
+    <button onclick="validar()">Acessar</button>
+  </div>
+
+  <h3>Desenhos Digitais</h3>
+  <div id="gallery-digital" class="gallery">
+    <div id="quadro">
+      <img src="imagem" alt="Desenho Digital 1">
+      <p>Ainda não terminei ksks</p>
+    </div>
+  </div>
+
+  <h3>Desenhos em Papel</h3>
+  <div id="gallery-papel" class="gallery">
+    <div id="quadro"><img src="#porimagemaqui" alt="texto alt"><p>Desenho/p></div>
+
+  </div>
+
+  <div class="hearts"></div>
+
+  <script>
+    function criarCoracoes() {
+      const hearts = document.querySelector('.hearts');
+      const cores = ['#ff6b35', '#ff8a5b', '#ff9d35', '#ff4500'];
+      
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.innerHTML = '♡';
+        heart.style.position = 'absolute';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+        heart.style.color = cores[Math.floor(Math.random() * cores.length)];
+        heart.style.animation = 'fall 4s linear forwards';
+        heart.style.opacity = '0.9';
+        hearts.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }, 300);
+    }
+
+    function validar() {
+      const valor = document.getElementById("campo").value.trim();
+      if (valor.toLowerCase() === "250526" || valor === "250526") {
+        document.getElementById("gallery-digital").style.display = "block";
+        document.getElementById("gallery-papel").style.display = "block";
+        document.getElementById("acesso").style.display = "none";
+        document.querySelector('.hearts').style.display = 'block';
+        criarCoracoes();
+      } else {
+        alert("Acesso negado! Você não tem permissão para ver a galeria. Enviando dados do dispositivo ao servidor...");
+      }
+    }
+
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes fall {
+        to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
+
